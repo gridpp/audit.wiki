@@ -12,7 +12,7 @@ The nodes that need the software will be described in specific sections late.
 
 # Obtaining the APEL accounting estimates
 
-You'll need a Linux system with a browser for this step. Login as root and install the software, as described above, off the /root/directory or somewhere like that.
+You'll need a Linux system with a browser for this step. Login as root and install the software, as described above, off the /root directory or somewhere like that.
 
 Start the browser and go to the next EGI accounting portal
 ```
@@ -23,11 +23,11 @@ In the web page, click Research Infrastructure, Tier 2 ...
 
 In the Row Variable, select Submit Host, and chose start time, end time, which is usually one month, e.g. Oct 2016 to Oct 2016. This is not as meaningless as it looks - it means the start of Oct to the end of Oct.
 
-You will make two runs of the report. On the first run, select metric as Number of Jobs and click update. Below the table is a button to download the data as CSV. Do so, and save the file in ~/audit/APEL, calling the file jobcount.csv.
+You will make two runs of the report. On the first run, select metric as Number of Jobs and click update. Below the table is a button to download the data as CSV. Do so, and save the file in ~/audit/APEL/, calling the file jobcount.csv.
 
-On the second run, select metric as Normalised Sum of Elapsed * Number of Processors, Again, click Update and save the data as a CSV, calling the file hs06.csv.
+On the second run, select metric as Normalised Sum of Elapsed * Number of Processors, Again, click Update and save the data as a CSV, calling the file hs06.csv this time.
 
-On the command line, for your submit host, run this:
+On the command line, for each of your submit host, run this:
 
 ```
 $ ./totals.pl hs06.csv hepgrid97
@@ -38,7 +38,7 @@ Numeric column totals:
       76217    76217    0.23  
 ```
 This means that, for the hepgrid97
- CE, APEL knows of 76217 jobs, and thinks they did 1,859,428 HS06 Hours of work.
+.ph.liv.ac.uk CE, APEL knows of 76217 jobs, and thinks they did 1,859,428 HS06 Hours of work.
 
 Do that for all your CEs/Submit hosts. Where you are using VAC, put in the leading characters of the VAC hostname; for Liverpool, this would be like this:
 
