@@ -27,7 +27,7 @@ You will make two runs of the report. On the first run, select metric as Number 
 
 On the second run, select metric as Normalised Sum of Elapsed * Number of Processors, Again, click Update and save the data as a CSV, calling the file hs06.csv this time.
 
-On the command line, for each of your submit host, cd to the ~/audit/APEL/ directory and run this:
+On the command line, for each of your submit hosts, cd to the ~/audit/APEL/ directory and run this:
 
 ```
 $ ./totals.pl hs06.csv hepgrid97
