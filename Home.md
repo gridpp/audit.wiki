@@ -1,6 +1,6 @@
 # Introduction
 
-This wiki talks about ways to compare the accounting records at your site to the accounting records stored in APEL. It is based on the system we developed at Liverpool, but it is intended to be both portable and extensible. If the batch system or CE at your site is not covered by any of the sections, we encourage you to extend to software using similar scripts and techniques to those presented. Andrew McNab (Andrew.Mcnab@cern.)ch can give you write access to the repository for bug fixes and new methods.
+This wiki talks about ways to compare the accounting records at your site to the accounting records stored in APEL. It is based on the system we developed at Liverpool, but it is intended to be both portable and extensible. If the batch system or CE at your site is not covered by any of the sections, we encourage you to extend to software using similar scripts and techniques to those presented. Andrew McNab (Andrew.Mcnab@cern.ch) can give you write access to the repository for bug fixes and new methods.
 
 # Installing this software
 
@@ -27,7 +27,7 @@ You will make two runs of the report. On the first run, select metric as Number 
 
 On the second run, select metric as Normalised Sum of Elapsed * Number of Processors, Again, click Update and save the data as a CSV, calling the file hs06.csv this time.
 
-On the command line, for each of your submit host, run this:
+On the command line, for each of your submit host, cd to the ~/audit/APEL/ directory and run this:
 
 ```
 $ ./totals.pl hs06.csv hepgrid97
@@ -57,7 +57,7 @@ The work for each VAC factory is totalled, and this shows that APEL knows of 111
 
 Login as root into your Torque headnode and install the software, as described above, off the /root directory or somewhere like that.
 
-Get a list of the files that cover the period you want, so the script below doesn't have to plough through them all. Since some records for Oct might lie in Aug or Sept, just, then list those too. Note: the location of the files may vary; check with your admin guy.
+cd to the ~/audit/Torque/ directory , and get a list of the files that cover the period you want, so the script below doesn't have to plough through them all. Since some records for Oct might lie in Aug or Sept, just, then list those too. Note: the location of the files may vary; check with your admin guy.
 ```
 rm -f recordFilesCoveringPeriod
 ls /var/lib/torque/server_priv/accounting/201609* >> recordFilesCoveringPeriod
@@ -72,7 +72,7 @@ startEpoch=`date --date="Oct 01 00:00:00 UTC 2016" +%s`
 endEpoch=`date   --date="Nov 01 00:00:00 UTC 2016" +%s`
 ```
 
-Now run the script to get the job data for that period. You have to pass it the 
+Now run a script to get the job data for that period. You have to pass it the 
 Publishing Benchmark to which you scale. At Liverpool, we scale to 10 HS06, which is 2500 bogoSpecInt2K, hence we use 2500. Also give it the start and end.
 
 ```
@@ -92,7 +92,7 @@ ARC must be running with Archiving turned on in /etc/arc/conf. Check https://www
 
 Login as root into your ARC headnode and install the software, as described above, off the /root directory or somewhere like that.
 
-Make a list of all the usage reports (location varies, check /etc/arc.conf)
+cd to the ~/audit/ARC directory and make a list of all the usage reports (location varies, check /etc/arc.conf)
 ```
 ls /var/urs > /tmp/urs
 ```
@@ -107,7 +107,7 @@ Parse them to make the table
 for t in `cat /tmp/urs.sept `; do  ./parseUrs.pl $t; done > table.sept
 ```
 
-Sum up the table
+Sum up the table.
 ```
 cat table | ~/scripts/accu.pl
 ```
@@ -116,22 +116,49 @@ The usage for the month should pop out. The job count for the month is represent
 
 # Obtaining VAC accounting estimates
 
+Since VAC does not bring its results back to some headnode, the process is a bit more cumbersome at present, but I'll try to fix that in due course. Nonetheless, cumbersome as it is, the method below gives readings that are 99.99% correct, which is good enough.
+
+So, to get an estimate of the VAC node accounting, it is necessary to designate some Linux system as the “controlnode”, and install the software, as described above, off the /root directory or somewhere like that. Furthermore, you also must install the software on each VAC node. (Note: To be complete, I should say that the only software needed on the VAC node is the audit/VAC/factory/listRecordsWithEndDateBetween.pl tool.)
+
+Furthermore, unless you have only one or two VAC nodes, you must set-up the designated controlnode so that it can access the VAC systems passwordless. A good tool to do this is “ssh-agent bash” and “ssh-add” to add the key of the root user into the ssh session. There are other ways too. Anyway, once that set up, this is how the get an estimate of work done for VAC.
+
+On the control node, be in ~/audit/VAC/controlnode, and create a list of all the VAC hostnames in a file called vacnodes.
+
+Get your start and end epochs, in this case for October.
+
+```
+startEpoch=`date --date="Oct 01 00:00:00 UTC 2016" +%s`
+endEpoch=`date --date="Nov 01 00:00:00 UTC 2016" +%s`
+echo startEpoch $startEpoch
+echo endEpoch $endEpoch
+```
+Then run a script in a loop to get all the VAC data for work done:
+
+```
+for vn in `cat vacnodes `; do 
+  ./auditOneVacNode.sh $vn /var/lib/vac/apel-archive 1475280000 1477958400 ; 
+done
+ > table.oct
+```
+
+Sum up the table.
+```
+cat table | ~/scripts/accu.pl
+```
+
+The usage for the month should pop out. The job count for the month is represented by the number of lines in the table file.
+
 # Obtaining other accounting estimates
 
 TBD
 
 # Comparison
 
+It's best to compile all the results into a table, like this one:
+
+```
+blah blah blah
+```
+The you can see the accuracy (or lack of it) of the readings.
 
 
-# Obtaining ARC accounting estimates
-
-
-
-# Obtaining VAC accounting estimates
-
-# Obtaining other accounting estimates
-
-TBD
-
-# Comparison
