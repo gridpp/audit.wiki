@@ -8,7 +8,7 @@ For the time being, I recommended to install this software directly from github 
 ```
 git clone https://:@github.com/gridpp/audit.git
 ```
-The nodes that need the software will be described in specific sections late.
+The nodes that need the software will be described in specific sections later.
 
 # Obtaining the APEL accounting estimates
 
