@@ -111,7 +111,7 @@ The work for each VAC factory is totalled, and this shows that APEL knows of 111
 
 # Obtaining Torque accounting estimates
 
-Login as root into your Toque headnode and install the software, as described above, off the /root directory or somewhere like that.
+Login as root into your Torque headnode and install the software, as described above, off the /root directory or somewhere like that.
 
 Get a list of the files that cover the period you want, so the script below doesn't have to plough through them all. Since some records for Oct might lie in Aug or Sept, just, then list those too. Note: the location of the files may vary; check with your admin guy.
 ```
@@ -142,8 +142,33 @@ Add up the tables to get the result for the month.
 
 The work done for that month, in HS06 Hours, should pop out. The job count for the month is represented by the number of lines in the table file.
 
-
 # Obtaining ARC accounting estimates
+
+ARC must be running with Archiving turned on in /etc/arc/conf. Check https://www.gridpp.ac.uk/wiki/Example_Build_of_an_ARC/Condor_Cluster
+
+Login as root into your ARC headnode and install the software, as described above, off the /root directory or somewhere like that.
+
+Make a list of all the usage reports (location varies, check /etc/arc.conf)
+```
+ls /var/urs > /tmp/urs
+```
+
+# Get the ones for jobs that started in (say) sept
+```
+for f in `cat /tmp/urs`; do grep -l "EndTime.2016-09" /var/urs/$f; done > /tmp/urs.sept
+```
+
+Parse them to make the table
+```
+for t in `cat /tmp/urs.sept `; do  ./parseUrs.pl $t; done > table.sept
+```
+
+Sum up the table
+```
+cat table | ~/scripts/accu.pl
+```
+
+The usage for the month should pop out. The job count for the month is represented by the number of lines in the table file.
 
 # Obtaining VAC accounting estimates
 
@@ -156,6 +181,8 @@ TBD
 
 
 # Obtaining ARC accounting estimates
+
+
 
 # Obtaining VAC accounting estimates
 
