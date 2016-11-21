@@ -97,7 +97,7 @@ Make a list of all the usage reports (location varies, check /etc/arc.conf)
 ls /var/urs > /tmp/urs
 ```
 
-# Get the ones for jobs that started in (say) sept
+Get the ones for jobs that started in (say) sept
 ```
 for f in `cat /tmp/urs`; do grep -l "EndTime.2016-09" /var/urs/$f; done > /tmp/urs.sept
 ```
@@ -122,7 +122,11 @@ TBD
 
 # Comparison
 
+
+
 # Obtaining ARC accounting estimates
+
+
 
 # Obtaining VAC accounting estimates
 
