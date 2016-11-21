@@ -57,7 +57,7 @@ The work for each VAC factory is totalled, and this shows that APEL knows of 111
 
 Login as root into your Torque headnode and install the software, as described above, off the /root directory or somewhere like that.
 
-cd to the ~/audit/Torque/ directory , and get a list of the files that cover the period you want, so the script below doesn't have to plough through them all. Since some records for Oct might lie in Aug or Sept, just, then list those too. Note: the location of the files may vary; check with your admin guy.
+cd to the ~/audit/Torque/ directory , and get a list of the files that cover the period you want, so the script below doesn't have to plough through them all. Since some records for Oct might lie in Sep or Nov, just, then list those too. Note: the location of the files may vary; check with your admin guy.
 ```
 rm -f recordFilesCoveringPeriod
 ls /var/lib/torque/server_priv/accounting/201609* >> recordFilesCoveringPeriod
@@ -72,8 +72,7 @@ startEpoch=`date --date="Oct 01 00:00:00 UTC 2016" +%s`
 endEpoch=`date   --date="Nov 01 00:00:00 UTC 2016" +%s`
 ```
 
-Now run a script to get the job data for that period. You have to pass it the 
-Publishing Benchmark to which you scale. At Liverpool, we scale to 10 HS06, which is 2500 bogoSpecInt2K, hence we use 2500. Also give it the start and end.
+Now run a script to get the job data for that period. You have to pass it the  Publishing Benchmark to which you scale. At Liverpool, we scale to 10 HS06, which is 2500 bogoSpecInt2K, hence we use 2500. Also give it the start and end.
 
 ```
 ./extractRecordsBetweenEpochs.pl recordFilesCoveringPeriod 2500 $startEpoch $endEpoch > table.oct
