@@ -159,7 +159,7 @@ It's best to compile all the results into a table, like this one:
 
 
 
-| Cluster |Local Jobs|Local HS06Hrs  |APEL Jobs|APEL HS06Hrs  |
+| Cluster |Site Log Jobs|Site Log HS06Hrs  |APEL Jobs|APEL HS06Hrs  |
 |---------|----------|---------------|---------|--------------|
 |ARC/Condor  |213794|6866329|213794|6859454|
 |CREAM/Torque|76217 |1859428|76217 |1859428|
