@@ -153,7 +153,7 @@ It's best to compile all the results into a table, like this one that lists the 
 | Cluster |Site Log Jobs|Site Log HS06Hrs  |APEL Jobs|APEL HS06Hrs  |
 |---------|----------|---------------|---------|--------------|
 |ARC/Condor (hepgrid2) |213,794|6,866,329|213,794|6,859,454|
-|CREAM/Torque (hepgrid96/97) |76,217 |1,859,428|76,217 |1,859,428|
+|CREAM/Torque (hepgrid97/96) |76,217 |1,859,428|76,217 |1,859,428|
 |VAC Hammer (vachammer.ph.liv.ac.uk) |20,435 |4,190,244|20,426 |4,188,542|
 |VAC Chadwick (vac01.ph.liv.ac.uk) |111,817|484,458 |111,806|484,434|
 
