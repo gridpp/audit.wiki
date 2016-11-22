@@ -27,7 +27,7 @@ You will make two runs of the report. On the first run, select metric as Number 
 
 On the second run, select metric as Normalised Sum of Elapsed * Number of Processors, click Update and save the data as a CSV, calling the file hs06.csv this time.
 
-On the command line, for each of your submit hosts, cd to the ~/audit/APEL/ directory and run this:
+On the command line, for each of your submit hosts, cd to the ~/audit/APEL/ directory and run the folliwng commands (Note that the CE hepgrid97 is  connected to Torque server hepgrid96).
 
 ```
 $ ./totals.pl hs06.csv hepgrid97
@@ -153,7 +153,7 @@ It's best to compile all the results into a table, like this one that lists the 
 | Cluster |Site Log Jobs|Site Log HS06Hrs  |APEL Jobs|APEL HS06Hrs  |
 |---------|----------|---------------|---------|--------------|
 |ARC/Condor (hepgrid2) |213,794|6,866,329|213,794|6,859,454|
-|CREAM/Torque (hepgrid97) |76,217 |1,859,428|76,217 |1,859,428|
+|CREAM/Torque (hepgrid96/97) |76,217 |1,859,428|76,217 |1,859,428|
 |VAC Hammer (vachammer.ph.liv.ac.uk) |20,435 |4,190,244|20,426 |4,188,542|
 |VAC Chadwick (vac01.ph.liv.ac.uk) |111,817|484,458 |111,806|484,434|
 
