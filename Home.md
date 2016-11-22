@@ -148,15 +148,15 @@ TBD
 
 # Comparison
 
-It's best to compile all the results into a table, like this one:
+It's best to compile all the results into a table, like this one that lists the readings obtained form these procedures (heading is "Site Log Jobs) and the reading present inthe APEL system.
 
 | Cluster |Site Log Jobs|Site Log HS06Hrs  |APEL Jobs|APEL HS06Hrs  |
 |---------|----------|---------------|---------|--------------|
-|ARC/Condor  |213794|6866329|213794|6859454|
-|CREAM/Torque|76217 |1859428|76217 |1859428|
-|VAC Hammer  |20435 |4190244|20426 |4188542|
-|VAC Chadwick|111817|484458 |111806|484434|
+|ARC/Condor (hepgrid2) |213,794|6,866,329|213,794|6,859,454|
+|CREAM/Torque (hepgrid97) |76,217 |1,859,428|76,217 |1,859,428|
+|VAC Hammer (vachammer.ph.liv.ac.uk) |20,435 |4,190,244|20,426 |4,188,542|
+|VAC Chadwick (vac01.ph.liv.ac.uk) |111,817|484,458 |111,806|484,434|
 
-There you can see the accuracy (or lack of it) in the readings.
+There you can compare the accuracy (or lack of it) in the readings.
 
 If you have comments, please contact Steve Jones (sjones@hep.ph.liv.ac.uk)
