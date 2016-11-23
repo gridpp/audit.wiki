@@ -148,7 +148,7 @@ TBD
 
 # Comparison
 
-It's best to compile all the results into a table, like this one that lists the readings obtained from these procedures (heading is "Site Log Jobs) and the reading present inthe APEL system.
+It's best to compile all the results into a table, like this one that lists the readings obtained from these procedures (heading is "Site Log Jobs) and the reading present inthe APEL system. The table below is the actual comparision done at Liverpool for the month of October, 2016.
 
 | Cluster |Site Log Jobs|Site Log HS06Hrs  |APEL Jobs|APEL HS06Hrs  |
 |---------|----------|---------------|---------|--------------|
